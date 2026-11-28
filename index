@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>스크린골프 중고 장비 시세판 &amp; 총도입비(TCO) 시뮬레이터 v2</title>
+  <meta name="google-site-verification" content="ifcALwltlewVrY7ChElPRtQSx5cFd6NfdCxJZbzebyY" />  
+  <meta name="naver-site-verification" content="36cb1ca7d931d200311cd4bc8ac9ed7aadb19ec9" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --primary: #1b4332;
+      --primary-light: #2d6a4f;
+      --accent: #d97706;
+      --bg: #f4f6f5;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; }
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #fff; padding: 24px 20px; text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    header h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 6px; }
+    header p { font-size: 0.9rem; opacity: 0.9; }
+    .container { max-width: 1120px; margin: 20px auto; padding: 0 16px; display: grid; gap: 20px; }
+    .ad-banner {
+      background: #fffbeb; border: 1px dashed #f59e0b; border-radius: 10px;
+      padding: 14px 18px; display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px;
+    }
+    .ad-badge { background: #f59e0b; color: #fff; font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 4px; }
+    .ad-text { font-size: 0.9rem; font-weight: 600; color: #92400e; }
+    .ad-cta {
+      background: var(--accent); color: #fff; border: none; padding: 8px 14px;
+      border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; }
+    @media (max-width: 880px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card); border-radius: 12px; padding: 20px;
+      border: 1px solid var(--border); box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+    .card h2 { font-size: 1.12rem; color: var(--primary); margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+    .card .sub { font-size: 0.82rem; color: var(--muted); margin-bottom: 14px; }
+    .filter-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .filter-btn {
+      padding: 6px 12px; border: 1px solid var(--border); background: #f9fafb;
+      border-radius: 20px; font-size: 0.82rem; cursor: pointer; font-weight: 600; color: var(--text);
+    }
+    .filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .band-note {
+      font-size: 0.78rem; color: #065f46; background: #ecfdf5; padding: 6px 10px;
+      border-radius: 6px; margin-bottom: 10px; border: 1px solid #a7f3d0;
+    }
+    .chart-wrap { position: relative; height: 295px; width: 100%; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 4px; }
+    select, input[type="number"], input[type="text"], input[type="tel"] {
+      width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.9rem;
+    }
+    .check-row { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; font-size: 0.86rem; }
+    .check-row label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+    .result-box {
+      background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px;
+      padding: 14px; margin-top: 14px;
+    }
+    .result-line { display: flex; justify-content: space-between; font-size: 0.86rem; margin-bottom: 5px; }
+    .result-total {
+      display: flex; justify-content: space-between; font-size: 1.1rem; font-weight: 800;
+      color: var(--primary); border-top: 1px solid #86efac; padding-top: 8px; margin-top: 6px;
+    }
+    .lead-btn {
+      width: 100%; margin-top: 12px; padding: 11px; background: var(--primary); color: #fff;
+      border: none; border-radius: 8px; font-size: 0.95rem; font-weight: 700; cursor: pointer;
+    }
+    .lead-btn:hover { background: var(--primary-light); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 8px; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: #f8fafc; font-weight: 700; color: var(--primary); }
+    .adsense-slot {
+      background: #f3f4f6; border: 1px solid #d1d5db; border-radius: 8px;
+      padding: 18px; text-align: center; color: #6b7280; font-size: 0.82rem;
+    }
+    .disclaimer-box {
+      background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px;
+      padding: 14px 18px; font-size: 0.78rem; color: #475569; line-height: 1.6;
+    }
+    .disclaimer-box strong { color: #1e293b; }
+    .modal-bg {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+      align-items: center; justify-content: center; padding: 16px; z-index: 999;
+    }
+    .modal {
+      background: #fff; border-radius: 12px; max-width: 450px; width: 100%; padding: 22px;
+      max-height: 90vh; overflow-y: auto;
+    }
+    .modal h3 { font-size: 1.1rem; color: var(--primary); margin-bottom: 6px; }
+    .modal p { font-size: 0.83rem; color: var(--muted); margin-bottom: 12px; }
+    .privacy-box {
+      background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px;
+      padding: 10px; font-size: 0.76rem; color: #4b5563; margin-top: 10px;
+    }
+    .privacy-check {
+      display: flex; align-items: flex-start; gap: 8px; margin-top: 8px;
+      font-size: 0.82rem; font-weight: 600; color: #1f2937; cursor: pointer;
+    }
+    .modal-actions { display: flex; gap: 8px; margin-top: 14px; }
+    .btn-cancel { flex: 1; padding: 9px; border: 1px solid var(--border); background: #fff; border-radius: 6px; cursor: pointer; }
+    .btn-submit { flex: 2; padding: 9px; border: none; background: var(--accent); color: #fff; font-weight: 700; border-radius: 6px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🏌️ 스크린골프 중고 장비 시세판 &amp; 총도입비(TCO) 시뮬레이터</h1>
+    <p>모델별 2023~2026 실거래 가격 밴드 · 본사 등록비·설치비 자동 계산 · 검증 파트너 비교견적</p>
+  </header>
+
+  <div class="container">
+    <div class="ad-banner">
+      <div>
+        <span class="ad-badge">SPONSORED 파트너</span>
+        <span class="ad-text"> [전국 이전·설치 전문] 비전플러스·카카오T2·GDR 당일 현금 매입 및 이전 시공 최고가 보장</span>
+      </div>
+      <button class="ad-cta" onclick="openModal('매입/설치 스폰서 직통 견적')">무료 비교견적 신청</button>
+    </div>
+
+    <div class="grid-2">
+      <!-- Left: Price Trend Chart with Confidence Band -->
+      <div class="card">
+        <h2>📈 모델별 중고 시세 추이 및 적정 가격 밴드 (본체 기준, 만원)</h2>
+        <p class="sub">개별 모델을 선택하면 하위 25%~상위 25% 실거래 적정 가격 밴드(음영 구간)가 표시됩니다.</p>
+        <div class="filter-row" id="brandFilters">
+          <button class="filter-btn active" onclick="selectModelChart('all', this)">전체 중위값 비교</button>
+          <button class="filter-btn" onclick="selectModelChart('vision', this)">골프존 비전플러스</button>
+          <button class="filter-btn" onclick="selectModelChart('kakao', this)">카카오VX T2</button>
+          <button class="filter-btn" onclick="selectModelChart('sgp3', this)">SG골프 P3</button>
+          <button class="filter-btn" onclick="selectModelChart('gdr', this)">골프존 GDR(연습)</button>
+        </div>
+        <div class="band-note" id="bandNote">
+          💡 현재 <strong>전체 모델 중위값(Median)</strong> 비교 모드입니다. 특정 브랜드를 클릭하면 <strong>상·하한 시세 밴드</strong>를 확인할 수 있습니다.
+        </div>
+        <div class="chart-wrap">
+          <canvas id="priceChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Right: TCO Calculator -->
+      <div class="card">
+        <h2>🧮 실질 총도입비(TCO) 계산기</h2>
+        <p class="sub">본체 시세 외 본사 등록비·프로젝터·타석 시공비를 합산해 실제 예산을 산출합니다.</p>
+        <div class="form-group">
+          <label>장비 모델 선택 (2026년 중위 시세 반영)</label>
+          <select id="modelSelect" onchange="calcTCO()">
+            <option value="vision" data-base="1100" data-reg="77">골프존 비전플러스 (본체 중위 1,100만 / 등록비 77만)</option>
+            <option value="vision2" data-base="750" data-reg="77">골프존 비전2 / XL (본체 중위 750만 / 등록비 77만)</option>
+            <option value="gdr" data-base="400" data-reg="50">골프존 GDR 연습용 (본체 중위 400만 / 등록비 50만)</option>
+            <option value="kakao" data-base="950" data-reg="220">카카오VX 프렌즈 T2 (본체 중위 950만 / 등록비 220만)</option>
+            <option value="sgp3" data-base="1050" data-reg="300">SG골프 P3 (본체 중위 1,050만 / 등록비 300만)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>도입 대수 (룸/타석 수)</label>
+          <input type="number" id="roomCount" value="1" min="1" max="20" onchange="calcTCO()" oninput="calcTCO()" />
+        </div>
+        <div class="check-row">
+          <label><input type="checkbox" id="optSwing" checked onchange="calcTCO()" /> 스윙플레이트 포함 (+200만원/대)</label>
+          <label><input type="checkbox" id="optProj" checked onchange="calcTCO()" /> 고안시 빔프로젝터 신품/리퍼 교체 (+250만원/대)</label>
+          <label><input type="checkbox" id="optInstall" checked onchange="calcTCO()" /> 이전 운반·설치 및 타석 기본 세팅 (+350만원/대)</label>
+        </div>
+        <div class="result-box">
+          <div class="result-line"><span>장비 본체 합계</span><span id="resBase">1,100 만원</span></div>
+          <div class="result-line"><span>본사 명의이전·등록비 (VAT포함)</span><span id="resReg">77 만원</span></div>
+          <div class="result-line"><span>옵션 및 설치·부대비용</span><span id="resOpt">800 만원</span></div>
+          <div class="result-total"><span>예상 실질 총도입비(TCO)</span><span id="resTotal">1,977 만원</span></div>
+        </div>
+        <button class="lead-btn" onclick="openModal('TCO 맞춤 매물·설치 견적 요청')">이 조건으로 검증 매물 &amp; 설치 견적 받기 →</button>
+      </div>
+    </div>
+
+    <div class="adsense-slot">
+      [Google AdSense 디스플레이 광고 영역 — 창업자금·골프용품·인테리어 고단가 키워드 자동 송출 슬롯]
+    </div>
+
+    <div class="card">
+      <h2>📋 2026년 기준 모델별 시세 밴드 및 체크포인트 요약</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>브랜드 / 모델</th>
+            <th>2026 본체 적정 시세 밴드</th>
+            <th>본사 등록비(예시)</th>
+            <th>핵심 점검 포인트</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>골프존 비전플러스</strong></td>
+            <td>850만 ~ 1,350만 원</td>
+            <td>약 70만 원 (VAT별도)</td>
+            <td>센서 카메라 연식, 스윙플레이트 유압·모터 소음, 압류 여부</td>
+          </tr>
+          <tr>
+            <td><strong>골프존 GDR (1~3세대)</strong></td>
+            <td>320만 ~ 480만 원</td>
+            <td>약 45만 원 (VAT별도)</td>
+            <td>과금 유무(무과금 여부), 터치모니터 및 고속카메라 인식률</td>
+          </tr>
+          <tr>
+            <td><strong>카카오VX 프렌즈 T2</strong></td>
+            <td>820만 ~ 1,080만 원</td>
+            <td>약 200만 ~ 260만 원</td>
+            <td>등록비 비중이 높으므로 본체+등록비 합산액으로 비교 필수</td>
+          </tr>
+          <tr>
+            <td><strong>SG골프 P2 / P3</strong></td>
+            <td>500만 ~ 1,100만 원</td>
+            <td>약 300만 원 내외</td>
+            <td>본사 이전 승인 조건 및 지역 영업권 제한 여부 사전 확인</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Legal Disclaimer -->
+    <div class="disclaimer-box">
+      <strong>[법적 고지 및 데이터 산출 기준 안내]</strong><br />
+      • 본 사이트에 게시된 시세 그래프 및 총도입비(TCO) 산출 금액은 온·오프라인 공개 거래 사례와 업계 통상 견적을 정규화(이상치 ±25% 제외)하여 산출한 <strong>참고용 통계 지표</strong>이며, 실제 거래 시점의 장비 연식·부품 잔존 수명·현장 시공 여건에 따라 달라질 수 있습니다.<br />
+      • 각 제조사(골프존, 카카오VX, SG골프 등)의 명칭은 제품 식별을 위한 표기이며, 본사 명의이전 등록비 및 지역 영업권 제한 규정은 각 본사의 정책 변경에 따라 수시로 변동될 수 있으므로 계약 전 반드시 해당 본사 고객센터를 통해 최종 확인하시기 바랍니다.<br />
+      • 당사는 시세 정보 제공 및 파트너 연결 플랫폼으로서 개별 중고 매매·시공 계약의 당사자가 아니며, 거래에 따른 법적 책임은 계약 당사자에게 있습니다.
+    </div>
+  </div>
+
+  <!-- Lead Modal with Privacy Consent -->
+  <div class="modal-bg" id="leadModal">
+    <div class="modal">
+      <h3 id="modalTitle">맞춤 견적 요청</h3>
+      <p>검증된 전국 중고 매입·설치 파트너사(최대 2곳)에서 24시간 내 실매물 시세와 설치 견적을 안내해 드립니다.</p>
+      <div class="form-group">
+        <label>구분</label>
+        <select id="leadType">
+          <option>장비 매입 및 룸 설치 희망 (창업/교체)</option>
+          <option>보유 중고 장비 매각 희망 (폐업/업그레이드)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>설치/매각 지역 (시/군/구)</label>
+        <input type="text" id="leadRegion" placeholder="예: 광주 북구, 경기 용인 등" />
+      </div>
+      <div class="form-group">
+        <label>연락처</label>
+        <input type="tel" id="leadPhone" placeholder="010-0000-0000" />
+      </div>
+
+      <div class="privacy-box">
+        <strong>[개인정보 제3자 제공 동의 안내]</strong><br />
+        • 제공받는 자: 해당 권역 검증 중고 스크린골프 매입·시공 제휴 파트너사 (최대 2개사)<br />
+        • 제공 목적: 중고 장비 매입·매각 및 이전 설치 비교견적 상담<br />
+        • 제공 항목: 구분, 희망 지역, 연락처, 시뮬레이션 선택 모델 및 대수<br />
+        • 보유 및 이용 기간: 상담 완료 후 3개월 이내 파기 (동의 거부 시 견적 연결 불가)
+      </div>
+      <label class="privacy-check">
+        <input type="checkbox" id="privacyAgree" />
+        <span>(필수) 위 개인정보 수집 및 제휴 파트너사 제3자 제공에 동의합니다.</span>
+      </label>
+
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeModal()">닫기</button>
+        <button class="btn-submit" onclick="submitLead()">동의 후 무료 견적 신청</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const labels = ['2023 상반기', '2023 하반기', '2024 상반기', '2024 하반기', '2025 상반기', '2025 하반기', '2026 현재'];
+    const modelDB = {
+      vision: {
+        name: '골프존 비전플러스',
+        color: '#1b4332',
+        bandColor: 'rgba(27, 67, 50, 0.14)',
+        med: [1650, 1550, 1420, 1280, 1180, 1120, 1100],
+        low: [1450, 1350, 1200, 1050, 950, 880, 850],
+        high: [1850, 1750, 1620, 1480, 1400, 1360, 1350]
+      },
+      kakao: {
+        name: '카카오VX T2',
+        color: '#d97706',
+        bandColor: 'rgba(217, 119, 6, 0.14)',
+        med: [1450, 1350, 1220, 1100, 1020, 970, 950],
+        low: [1280, 1180, 1050, 950, 880, 840, 820],
+        high: [1620, 1520, 1380, 1250, 1160, 1100, 1080]
+      },
+      sgp3: {
+        name: 'SG골프 P3',
+        color: '#2563eb',
+        bandColor: 'rgba(37, 99, 235, 0.14)',
+        med: [1380, 1300, 1200, 1120, 1080, 1060, 1050],
+        low: [1200, 1120, 1020, 950, 920, 900, 900],
+        high: [1550, 1460, 1360, 1280, 1230, 1210, 1200]
+      },
+      gdr: {
+        name: '골프존 GDR(연습)',
+        color: '#7c3aed',
+        bandColor: 'rgba(124, 58, 237, 0.14)',
+        med: [750, 680, 600, 520, 460, 420, 400],
+        low: [620, 560, 490, 420, 370, 340, 320],
+        high: [880, 800, 710, 620, 550, 500, 480]
+      }
+    };
+
+    const ctx = document.getElementById('priceChart').getContext('2d');
+    const priceChart = new Chart(ctx, {
+      type: 'line',
+      data: { labels: labels, datasets: [] },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { position: 'bottom' } },
+        scales: { y: { beginAtZero: false, title: { display: true, text: '만원' } } }
+      }
+    });
+
+    function selectModelChart(key, btn) {
+      if (btn) {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      const note = document.getElementById('bandNote');
+      if (key === 'all') {
+        note.innerHTML = '💡 현재 <strong>전체 모델 중위값(Median)</strong> 비교 모드입니다. 특정 브랜드를 클릭하면 <strong>상·하한 시세 밴드(음영 구간)</strong>를 확인할 수 있습니다.';
+        priceChart.data.datasets = Object.keys(modelDB).map(k => ({
+          label: modelDB[k].name + ' (중위)',
+          data: modelDB[k].med,
+          borderColor: modelDB[k].color,
+          backgroundColor: modelDB[k].bandColor,
+          tension: 0.3,
+          borderWidth: 2.8,
+          fill: false
+        }));
+      } else {
+        const m = modelDB[key];
+        const latestLow = m.low[m.low.length - 1];
+        const latestHigh = m.high[m.high.length - 1];
+        note.innerHTML = `📊 <strong>${m.name}</strong> 2026년 적정 시세 밴드: <strong>${latestLow.toLocaleString()}만 ~ ${latestHigh.toLocaleString()}만 원</strong> (음영 구간 내 거래 권장)`;
+        priceChart.data.datasets = [
+          {
+            label: m.name + ' 상한(상위 25%)',
+            data: m.high,
+            borderColor: m.color,
+            borderDash: [5, 5],
+            borderWidth: 1.5,
+            pointRadius: 2,
+            tension: 0.3,
+            fill: false
+          },
+          {
+            label: m.name + ' 중위 시세(Median)',
+            data: m.med,
+            borderColor: m.color,
+            backgroundColor: m.bandColor,
+            borderWidth: 3.2,
+            tension: 0.3,
+            fill: '-1'
+          },
+          {
+            label: m.name + ' 하한(하위 25%)',
+            data: m.low,
+            borderColor: m.color,
+            backgroundColor: m.bandColor,
+            borderDash: [5, 5],
+            borderWidth: 1.5,
+            pointRadius: 2,
+            tension: 0.3,
+            fill: '-1'
+          }
+        ];
+      }
+      priceChart.update();
+    }
+
+    function calcTCO() {
+      const sel = document.getElementById('modelSelect');
+      const opt = sel.options[sel.selectedIndex];
+      const base = parseInt(opt.dataset.base, 10);
+      const reg = parseInt(opt.dataset.reg, 10);
+      const count = Math.max(1, parseInt(document.getElementById('roomCount').value || 1, 10));
+
+      let extraPerRoom = 0;
+      if (document.getElementById('optSwing').checked) extraPerRoom += 200;
+      if (document.getElementById('optProj').checked) extraPerRoom += 250;
+      if (document.getElementById('optInstall').checked) extraPerRoom += 350;
+
+      const totalBase = base * count;
+      const totalReg = reg * count;
+      const totalExtra = extraPerRoom * count;
+      const grandTotal = totalBase + totalReg + totalExtra;
+
+      document.getElementById('resBase').textContent = totalBase.toLocaleString() + ' 만원';
+      document.getElementById('resReg').textContent = totalReg.toLocaleString() + ' 만원';
+      document.getElementById('resOpt').textContent = totalExtra.toLocaleString() + ' 만원';
+      document.getElementById('resTotal').textContent = grandTotal.toLocaleString() + ' 만원';
+    }
+
+    function openModal(title) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('leadModal').style.display = 'flex';
+    }
+    function closeModal() {
+      document.getElementById('leadModal').style.display = 'none';
+    }
+    function submitLead() {
+      const region = document.getElementById('leadRegion').value.trim();
+      const phone = document.getElementById('leadPhone').value.trim();
+      const agreed = document.getElementById('privacyAgree').checked;
+      if (!region) { alert('설치 또는 매각 희망 지역을 입력해 주세요.'); return; }
+      if (!phone) { alert('연락처를 입력해 주세요.'); return; }
+      if (!agreed) { alert('개인정보 제3자 제공 동의에 체크해 주세요.'); return; }
+      alert('동의 확인 및 견적 신청이 접수되었습니다! (v2 프로토타입 데모)');
+      closeModal();
+    }
+
+    selectModelChart('all');
+    calcTCO();
+  </script>
+</body>
+</html>
