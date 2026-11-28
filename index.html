@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>스크린골프 중고 장비 시세판 &amp; 총도입비(TCO) 시뮬레이터</title>
-  <meta name="description" content="스크린골프 중고 장비(투비전NX 플러스, 투비전NX, 투비전 플러스, 비전플러스, 카카오VX T2, SG골프 P3, GDR) 실거래 시세 추이 및 본사 등록비·설치비 총도입비(TCO) 계산기" />
+  <title>스크린골프 중고 장비 소비자 투명 시세판 & 총도입비(TCO) 시뮬레이터</title>
+  <meta name="description" content="스크린골프 중고 장비(투비전NX 플러스, 투비전NX, 투비전 플러스, 비전플러스, 카카오VX T2, SG골프 P3, GDR) 점주 매입가·창업자 구매가 투명 시세 추이 및 본사 등록비·설치비 총도입비(TCO) 계산기" />
   <meta name="google-site-verification" content="ifcALwltlewVrY7ChElPRtQSx5cFd6NfdCxJZbzebyY" />
   <meta name="naver-site-verification" content="36cb1ca7d931d200311cd4bc8ac9ed7aadb19ec9" />
-  <meta name="keywords" content="중고 스크린골프 시세, 투비전NX 중고가격, 투비전NX 플러스 중고, 투비전 플러스 시세, 비전플러스 중고, 카카오VX T2 중고, SG골프 P3 중고, GDR 중고가격, 스크린골프 창업비용, 스크린골프 총도입비" />
+  <meta name="keywords" content="중고 스크린골프 시세, 투비전NX 중고가격, 투비전NX 플러스 중고, 투비전 플러스 시세, 비전플러스 중고, 카카오VX T2 중고, SG골프 P3 중고, GDR 중고가격, 스크린골프 창업비용, 스크린골프 총도입비, 스크린골프 매입시세" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="스크린골프 중고 장비 시세판 &amp; 총도입비(TCO) 시뮬레이터" />
-  <meta property="og:description" content="투비전NX 플러스, 투비전NX, 투비전 플러스, 비전플러스, 카카오VX T2, SG골프, GDR 실거래 시세 추이 및 본사 등록비·설치비 총도입비 자동 계산기" />
+  <meta property="og:title" content="스크린골프 중고 장비 소비자 투명 시세판 & 총도입비(TCO) 시뮬레이터" />
+  <meta property="og:description" content="팔 때 매입가와 살 때 구매가를 투명하게 공개하는 스크린골프 중고 시세 추이 및 총도입비(TCO) 자동 계산기" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -26,10 +26,10 @@
       },
       {
         "@type": "Question",
-        "name": "투비전NX와 투비전 플러스, 비전플러스 중 창업 목적별 추천 모델은 무엇인가요?",
+        "name": "점주가 팔 때(매입가)와 창업자가 살 때(구매가) 가격 차이가 나는 이유는 무엇인가요?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "상업용 메인 상권 매장은 투비전NX 및 투비전NX 플러스(3,000만~4,300만 원대)가 주력이며, 가성비 상업 매장은 투비전 플러스(1,800만~2,400만 원대), 사내 복지실이나 아파트 커뮤니티·저예산 연습 공간은 비전플러스(850만~1,350만 원대) 또는 GDR(320만~480만 원대)이 적합합니다."
+          "text": "기존 매장 철거·회수 물류비, 센서 및 PC 정밀 검수·부품 교체 비용, 재고 보유 리스크 및 설치 후 무상 A/S 보증 비용이 반영되어 모델별로 대당 약 300만~600만 원 수준의 도·소매 차액이 형성됩니다."
         }
       }
     ]
@@ -54,8 +54,8 @@
       color: #fff; padding: 24px 20px; text-align: center;
       box-shadow: 0 2px 8px rgba(0,0,0,0.1);
     }
-    header h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 6px; }
-    header p { font-size: 0.9rem; opacity: 0.9; }
+    header h1 { font-size: 1.48rem; font-weight: 700; margin-bottom: 6px; }
+    header p { font-size: 0.9rem; opacity: 0.92; }
     .container { max-width: 1140px; margin: 20px auto; padding: 0 16px; display: grid; gap: 20px; }
     .ad-banner {
       background: #fffbeb; border: 1px dashed #f59e0b; border-radius: 10px;
@@ -108,14 +108,33 @@
       border: none; border-radius: 8px; font-size: 0.95rem; font-weight: 700; cursor: pointer;
     }
     .lead-btn:hover { background: var(--primary-light); }
-    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin-top: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; margin-top: 8px; }
     th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: left; }
     th { background: #f8fafc; font-weight: 700; color: var(--primary); }
+    .price-sell { color: #b45309; font-weight: 700; }
+    .price-buy { color: #047857; font-weight: 700; }
     .badge-new { background: #dc2626; color: #fff; font-size: 0.68rem; font-weight: 700; padding: 1px 5px; border-radius: 4px; margin-left: 4px; }
     .adsense-slot {
       background: #f3f4f6; border: 1px solid #d1d5db; border-radius: 8px;
       padding: 18px; text-align: center; color: #6b7280; font-size: 0.82rem;
     }
+    .contract-card {
+      background: #fffdf7; border: 1px solid #fde68a; border-radius: 12px;
+      padding: 22px; box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+    }
+    .contract-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+    .contract-header h2 { font-size: 1.12rem; color: #92400e; }
+    .copy-btn {
+      background: #92400e; color: #fff; border: none; padding: 7px 13px;
+      border-radius: 6px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+    .copy-btn:hover { background: #78350f; }
+    .clause-list { display: grid; gap: 8px; margin-top: 10px; }
+    .clause-item {
+      background: #ffffff; border: 1px solid #fcd34d; border-radius: 8px;
+      padding: 10px 13px; font-size: 0.84rem; color: #374151; line-height: 1.55;
+    }
+    .clause-item strong { color: #92400e; }
     .seo-guide {
       background: #ffffff; border: 1px solid var(--border); border-radius: 12px;
       padding: 24px 22px; box-shadow: 0 1px 4px rgba(0,0,0,0.04);
@@ -158,8 +177,8 @@
 </head>
 <body>
   <header>
-    <h1>🏌️ 스크린골프 중고 장비 시세판 &amp; 총도입비(TCO) 시뮬레이터</h1>
-    <p>투비전NX 플러스·투비전NX·투비전 플러스·비전플러스·카카오T2·SG·GDR 실거래 시세 &amp; 총도입비 계산</p>
+    <h1>🏌️ 스크린골프 중고 장비 소비자 투명 시세판 & 총도입비(TCO) 시뮬레이터</h1>
+    <p>미끼 가격 없는 실제 거래 기준 — 팔 때(매입가) · 살 때(구매가) 분리 시세 및 총도입비 계산</p>
   </header>
 
   <div class="container">
@@ -174,7 +193,7 @@
     <div class="grid-2">
       <!-- Left: Price Trend Chart with Confidence Band -->
       <div class="card">
-        <h2>📈 모델별 중고 시세 추이 및 적정 가격 밴드 (본체 기준, 만원)</h2>
+        <h2>📈 모델별 중고 시세 추이 및 적정 가격 밴드 (창업자 구매 본체 기준, 만원)</h2>
         <p class="sub">개별 모델을 선택하면 하위 25%~상위 25% 실거래 적정 가격 밴드(음영 구간)가 표시됩니다.</p>
         <div class="filter-row" id="brandFilters">
           <button class="filter-btn active" onclick="selectModelChart('all', this)">전체 중위값</button>
@@ -199,15 +218,15 @@
         <h2>🧮 실질 총도입비(TCO) 계산기</h2>
         <p class="sub">본체 시세 외 본사 등록비·프로젝터·타석 시공비를 합산해 실제 예산을 산출합니다.</p>
         <div class="form-group">
-          <label>장비 모델 선택 (2026년 중위 시세 반영)</label>
+          <label>장비 모델 선택 (2026년 창업자 구매 중위 시세 반영)</label>
           <select id="modelSelect" onchange="calcTCO()">
-            <option value="nxp" data-base="3900" data-reg="165">골프존 투비전NX 플러스 (본체 중위 3,900만 / 등록비 165만)</option>
-            <option value="nx" data-base="3300" data-reg="165">골프존 투비전NX (본체 중위 3,300만 / 등록비 165만)</option>
-            <option value="twovision" data-base="2100" data-reg="110">골프존 투비전 플러스 (본체 중위 2,100만 / 등록비 110만)</option>
-            <option value="vision" data-base="1100" data-reg="77">골프존 비전플러스 (본체 중위 1,100만 / 등록비 77만)</option>
-            <option value="gdr" data-base="400" data-reg="50">골프존 GDR 연습용 (본체 중위 400만 / 등록비 50만)</option>
-            <option value="kakao" data-base="950" data-reg="220">카카오VX 프렌즈 T2 (본체 중위 950만 / 등록비 220만)</option>
-            <option value="sgp3" data-base="1050" data-reg="300">SG골프 P3 (본체 중위 1,050만 / 등록비 300만)</option>
+            <option value="nxp" data-base="3900" data-reg="165">골프존 투비전NX 플러스 (구매 중위 3,900만 / 등록비 165만)</option>
+            <option value="nx" data-base="3300" data-reg="165">골프존 투비전NX (구매 중위 3,300만 / 등록비 165만)</option>
+            <option value="twovision" data-base="2100" data-reg="110">골프존 투비전 플러스 (구매 중위 2,100만 / 등록비 110만)</option>
+            <option value="vision" data-base="1100" data-reg="77">골프존 비전플러스 (구매 중위 1,100만 / 등록비 77만)</option>
+            <option value="gdr" data-base="400" data-reg="50">골프존 GDR 연습용 (구매 중위 400만 / 등록비 50만)</option>
+            <option value="kakao" data-base="950" data-reg="220">카카오VX 프렌즈 T2 (구매 중위 950만 / 등록비 220만)</option>
+            <option value="sgp3" data-base="1050" data-reg="300">SG골프 P3 (구매 중위 1,050만 / 등록비 300만)</option>
           </select>
         </div>
         <div class="form-group">
@@ -225,7 +244,7 @@
           <div class="result-line"><span>옵션 및 설치·부대비용</span><span id="resOpt">850 만원</span></div>
           <div class="result-total"><span>예상 실질 총도입비(TCO)</span><span id="resTotal">4,915 만원</span></div>
         </div>
-        <button class="lead-btn" onclick="openModal('TCO 맞춤 매물·설치 견적 요청')">이 조건으로 검증 매물 &amp; 설치 견적 받기 →</button>
+        <button class="lead-btn" onclick="openModal('TCO 맞춤 매물·설치 견적 요청')">이 조건으로 검증 매물 & 설치 견적 받기 →</button>
       </div>
     </div>
 
@@ -233,14 +252,17 @@
       [Google AdSense 디스플레이 광고 영역 — 창업자금·골프용품·인테리어 고단가 키워드 자동 송출 슬롯]
     </div>
 
+    <!-- Consumer-centric Dual Price Table -->
     <div class="card">
-      <h2>📋 2026년 기준 모델별 시세 밴드 및 체크포인트 요약</h2>
+      <h2>⚖️ [소비자 투명 기준] 2026 모델별 '팔 때(매입가)' vs '살 때(구매가)' 비교표</h2>
+      <p class="sub">기존 시세표와 달리, 점주가 업체에 매각할 때 받는 금액(도매)과 창업자가 검수·보증을 포함해 살 때 내는 금액(소매)을 분리해 공개합니다.</p>
       <div style="overflow-x:auto;">
         <table>
           <thead>
             <tr>
               <th>브랜드 / 모델</th>
-              <th>2026 본체 적정 시세 밴드</th>
+              <th>점주 팔 때 (업체 매입 시세)</th>
+              <th>창업자 살 때 (업체 구매 시세)</th>
               <th>본사 등록비(예시)</th>
               <th>핵심 점검 포인트</th>
             </tr>
@@ -248,43 +270,50 @@
           <tbody>
             <tr>
               <td><strong>골프존 투비전NX 플러스</strong><span class="badge-new">최신</span></td>
-              <td>3,600만 ~ 4,300만 원</td>
+              <td class="price-sell">3,100만 ~ 3,700만 원</td>
+              <td class="price-buy">3,600만 ~ 4,300만 원</td>
               <td>약 150만 원 (VAT별도)</td>
-              <td>신품급 리스·할부 승계 조건, 모션플레이트·초고속 카메라 및 오토티업PRO 정상 작동 여부</td>
+              <td>리스·할부 승계 조건, 모션플레이트·초고속 카메라 및 오토티업PRO 정상 작동 여부</td>
             </tr>
             <tr>
               <td><strong>골프존 투비전NX</strong><span class="badge-new">주력</span></td>
-              <td>3,000만 ~ 3,700만 원</td>
+              <td class="price-sell">2,550만 ~ 3,150만 원</td>
+              <td class="price-buy">3,000만 ~ 3,700만 원</td>
               <td>약 150만 원 (VAT별도)</td>
               <td>파크/일반 매장 양도양수 매물 비중 높음, 4K 프로젝터 및 RTX 그래픽 PC 사양 확인</td>
             </tr>
             <tr>
               <td><strong>골프존 투비전 플러스</strong></td>
-              <td>1,800만 ~ 2,400만 원</td>
+              <td class="price-sell">1,450만 ~ 1,950만 원</td>
+              <td class="price-buy">1,800만 ~ 2,400만 원</td>
               <td>약 100만 원 (VAT별도)</td>
               <td>상·하단 듀얼 센서 카메라 인식률, 터치 키오스크 및 스윙플레이트 노후도 점검</td>
             </tr>
             <tr>
               <td><strong>골프존 비전플러스</strong></td>
-              <td>850만 ~ 1,350만 원</td>
+              <td class="price-sell">600만 ~ 950만 원</td>
+              <td class="price-buy">850만 ~ 1,350만 원</td>
               <td>약 70만 원 (VAT별도)</td>
               <td>센서 카메라 연식, 스윙플레이트 유압·모터 소음, 압류·질권 설정 여부</td>
             </tr>
             <tr>
               <td><strong>골프존 GDR (1~3세대)</strong></td>
-              <td>320만 ~ 480만 원</td>
+              <td class="price-sell">200만 ~ 330만 원</td>
+              <td class="price-buy">320만 ~ 480만 원</td>
               <td>약 45만 원 (VAT별도)</td>
               <td>과금 유무(무과금 여부), 터치모니터 및 고속카메라 인식률</td>
             </tr>
             <tr>
               <td><strong>카카오VX 프렌즈 T2</strong></td>
-              <td>820만 ~ 1,080만 원</td>
+              <td class="price-sell">550만 ~ 780만 원</td>
+              <td class="price-buy">820만 ~ 1,080만 원</td>
               <td>약 200만 ~ 260만 원</td>
               <td>등록비 비중이 높으므로 본체+등록비 합산액으로 비교 필수</td>
             </tr>
             <tr>
               <td><strong>SG골프 P2 / P3</strong></td>
-              <td>500만 ~ 1,100만 원</td>
+              <td class="price-sell">350만 ~ 750만 원</td>
+              <td class="price-buy">500만 ~ 1,100만 원</td>
               <td>약 300만 원 내외</td>
               <td>본사 이전 승인 조건 및 지역 영업권 제한 여부 사전 확인</td>
             </tr>
@@ -293,7 +322,23 @@
       </div>
     </div>
 
-    <!-- SEO Informational Guide & FAQ Section (for Search Ranking & AdSense Approval) -->
+    <!-- Consumer Protection Contract Clauses -->
+    <section class="contract-card">
+      <div class="contract-header">
+        <h2>🛡️ [소비자 호구 방지] 중고 스크린골프 매매·설치 계약서 필수 특약 5가지</h2>
+        <button class="copy-btn" onclick="copyContractClauses()">📋 특약 5가지 전체 복사하기</button>
+      </div>
+      <p style="font-size:0.83rem; color:#78350f;">구두 약속만 믿고 계약금을 입금했다가 본사 등록 거절이나 추가금 폭탄을 맞는 사례가 빈번합니다. 계약서 특약란에 아래 5개 조항을 반드시 기재하세요.</p>
+      <div class="clause-list" id="clauseList">
+        <div class="clause-item"><strong>특약 1 (본사 명의이전 승인 조건부 계약):</strong> 설치 예정 주소지에 대한 해당 본사의 명의이전 및 영업권 승인이 불가할 경우, 본 계약은 자동 해지되며 매도인(또는 시공업체)은 수령한 계약금 전액을 위약금 공제 없이 즉시 반환한다.</div>
+        <div class="clause-item"><strong>특약 2 (압류·질권 및 미수금 해지 책임):</strong> 잔금 지급일 이전까지 해당 장비 시리얼 번호에 설정된 캐피탈 리스 잔액, 근저당·압류, 본사 미수금은 매도인 책임하에 전액 말소하며, 명의이전 완료 시점에 잔금을 지급한다.</div>
+        <div class="clause-item"><strong>특약 3 (견적 외 추가 비용 청구 금지):</strong> 계약서에 명시된 총액(본체, 스윙플레이트, 프로젝터, 운반·설치비, 부가세 포함 여부) 외에 현장 시공 중 사전에 합의되지 않은 추가 비용을 일절 청구하지 않는다.</div>
+        <div class="clause-item"><strong>특약 4 (설치 후 무상 A/S 보증 기간):</strong> 장비 이전 설치 및 검수 완료일로부터 30일 이내에 정상 사용 상태에서 발생한 센서 카메라, PC, 스윙플레이트 구동부, 빔프로젝터의 주요 결함은 매도인(시공업체)이 무상으로 수리 또는 교체한다.</div>
+        <div class="clause-item"><strong>특약 5 (프로젝터 광원 수명 및 부품 스펙 명시):</strong> 빔프로젝터의 제조년월, 광원 방식(레이저/램프), 누적 사용 시간 및 그래픽카드(GPU) 사양을 계약서에 명기하며, 실제 납품 장비가 기재 내용과 다를 경우 즉시 동급 이상으로 교체한다.</div>
+      </div>
+    </section>
+
+    <!-- SEO Informational Guide & FAQ Section -->
     <article class="seo-guide">
       <h2>📚 2026 중고 스크린골프 장비 매입·창업 완벽 가이드 (실패 없는 TCO 계산법)</h2>
       <p>
@@ -302,37 +347,29 @@
 
       <h3>1. 세대별 주요 모델 특징 및 권장 도입 공간</h3>
       <ul>
-        <li><strong>골프존 투비전NX · 투비전NX 플러스 (3,000만 ~ 4,300만 원대):</strong> 최신 그래픽 엔진과 초고속 카메라 센서, 오토티업PRO 및 모션플레이트가 결합된 현역 최상위 라인업입니다. 일반 상업용 스크린골프장 신규 창업이나 핵심 상권 매장은 고객 선호도 때문에 투비전NX 급 이상을 도입하는 것이 유리하며, 개별 기기 매입보다 매장 단위 포괄 양도양수나 리스·할부 승계 매물이 주를 이룹니다.</li>
-        <li><strong>골프존 투비전 플러스 (1,800만 ~ 2,400만 원대):</strong> 상·하단 듀얼 센서 기반으로 구질 인식 정확도가 높고 신품 대비 감가가 충분히 반영되어, 초기 투자비를 줄이면서 상업 매장을 운영하려는 예비 점주에게 가장 가성비가 뛰어난 모델입니다.</li>
-        <li><strong>골프존 비전플러스 · GDR (320만 ~ 1,350만 원대):</strong> 상업용 메인 상권보다는 아파트 커뮤니티 센터, 기업 사내 복지실, 펜션·리조트, 소규모 무인 연습실 등 <strong>고정비(임대료·인건비)가 낮은 특수 B2B 공간</strong>에 도입할 때 투자 회수 기간을 획기적으로 단축할 수 있습니다.</li>
-        <li><strong>카카오VX 프렌즈 T2 · SG골프 P3 (820만 ~ 1,200만 원대):</strong> 장비 본체 시세는 매우 합리적이나, 본사 명의이전 등록비(약 200만~300만 원대) 비중이 상대적으로 높으므로 반드시 '본체+등록비 합산 총액' 기준으로 타 브랜드와 비교해야 합니다.</li>
+        <li><strong>골프존 투비전NX · 투비전NX 플러스 (구매가 3,000만 ~ 4,300만 원대):</strong> 최신 그래픽 엔진과 초고속 카메라 센서, 오토티업PRO 및 모션플레이트가 결합된 현역 최상위 라인업입니다. 일반 상업용 스크린골프장 신규 창업이나 핵심 상권 매장은 고객 선호도 때문에 투비전NX 급 이상을 도입하는 것이 유리하며, 개별 기기 매입보다 매장 단위 포괄 양도양수나 리스·할부 승계 매물이 주를 이룹니다.</li>
+        <li><strong>골프존 투비전 플러스 (구매가 1,800만 ~ 2,400만 원대):</strong> 상·하단 듀얼 센서 기반으로 구질 인식 정확도가 높고 신품 대비 감가가 충분히 반영되어, 초기 투자비를 줄이면서 상업 매장을 운영하려는 예비 점주에게 가장 가성비가 뛰어난 모델입니다.</li>
+        <li><strong>골프존 비전플러스 · GDR (구매가 320만 ~ 1,350만 원대):</strong> 상업용 메인 상권보다는 아파트 커뮤니티 센터, 기업 사내 복지실, 펜션·리조트, 소규모 무인 연습실 등 <strong>고정비(임대료·인건비)가 낮은 특수 B2B 공간</strong>에 도입할 때 투자 회수 기간을 획기적으로 단축할 수 있습니다.</li>
+        <li><strong>카카오VX 프렌즈 T2 · SG골프 P3 (구매가 820만 ~ 1,200만 원대):</strong> 장비 본체 시세는 매우 합리적이나, 본사 명의이전 등록비(약 200만~300만 원대) 비중이 상대적으로 높으므로 반드시 '본체+등록비 합산 총액' 기준으로 타 브랜드와 비교해야 합니다.</li>
       </ul>
 
-      <h3>2. 중고 장비 계약 전 현장 필수 점검 체크리스트 4가지</h3>
-      <ul>
-        <li><strong>압류·질권 및 리스·할부 잔액 조회:</strong> 개인 직거래나 급매물 계약 전 해당 장비 시리얼 번호를 통해 캐피탈 리스 잔액, 근저당 설정, 본사 미수금 여부를 반드시 확인해야 명의이전 거절 사고를 막을 수 있습니다.</li>
-        <li><strong>본사 영업권 거리 제한 확인:</strong> 브랜드 및 가맹 형태(골프존파크 등)에 따라 기존 매장과의 거리 제한 규정이 적용될 수 있으므로, 계약금 입금 전 설치할 주소지의 이전 승인 가능 여부를 본사에 먼저 조회해야 합니다.</li>
-        <li><strong>빔프로젝터 광원(안시) 및 센서 카메라 상태:</strong> 중고 빔프로젝터는 램프·레이저 수명이 다해 화면이 어두운 경우가 많습니다. 현장 테스트 시 화면 밝기와 퍼팅·스윙 센서 인식 지연 여부를 직접 시타하여 점검하세요.</li>
-        <li><strong>스윙플레이트 유압·모터 소음 테스트:</strong> 경사도 구현 시 하부 구동부에서 심한 소음이나 걸림 현상이 발생하면 이전 설치 후 수백만 원의 수리비가 청구될 수 있습니다.</li>
-      </ul>
-
-      <h3>3. 자주 묻는 질문 (FAQ)</h3>
+      <h3>2. 자주 묻는 질문 (FAQ)</h3>
       <div class="faq-item">
-        <div class="faq-q">Q. 중고 스크린골프 1룸 설치 시 총비용은 대략 얼마가 드나요?</div>
-        <div class="faq-a">A. 선택한 모델에 따라 차이가 큽니다. 예를 들어 골프존 비전플러스 기준 본체(약 1,100만 원)에 본사 등록비(약 77만 원), 스윙플레이트·프로젝터 교체·이전 설치비(약 800만 원)를 더하면 룸당 실질 총도입비(TCO)는 약 1,977만 원 수준이며, 투비전NX 기준으로는 룸당 약 4,300만 원 내외가 소요됩니다. (인테리어 및 냉난방 공사는 별도)</div>
+        <div class="faq-q">Q. 점주가 팔 때(매입가)와 창업자가 살 때(구매가) 가격 차이가 나는 이유는 무엇인가요?</div>
+        <div class="faq-a">A. 기존 매장 철거·회수 인건비, 센서 및 PC 정밀 검수·부품 교체 비용, 재고 보유 리스크 및 설치 후 무상 A/S 보증 비용이 반영되어 모델별로 대당 약 300만~600만 원 수준의 도·소매 차액이 형성됩니다. 직거래 시 이 차액을 아낄 수 있으나, 철거·운반·시공 및 하자 보수를 본인이 직접 책임져야 합니다.</div>
       </div>
       <div class="faq-item">
-        <div class="faq-q">Q. 시세 그래프의 '적정 시세 밴드(음영 구간)'는 어떻게 해석하나요?</div>
-        <div class="faq-a">A. 동일 모델이라도 센서 연식, 스윙플레이트 포함 여부, 프로젝터 사양에 따라 가격 편차가 발생합니다. 상한선과 하한선 음영 구간 안쪽에서 형성된 매물이라면 정상적인 시장 적정가로 판단할 수 있으며, 하한선보다 지나치게 저렴한 매물은 등록 불가 매물이나 핵심 부품 수리가 필요한 경우일 수 있으니 주의가 필요합니다.</div>
+        <div class="faq-q">Q. 중고 스크린골프 1룸 설치 시 총비용은 대략 얼마가 드나요?</div>
+        <div class="faq-a">A. 선택한 모델에 따라 차이가 큽니다. 예를 들어 골프존 비전플러스 기준 구매 본체(약 1,100만 원)에 본사 등록비(약 77만 원), 스윙플레이트·프로젝터 교체·이전 설치비(약 800만 원)를 더하면 룸당 실질 총도입비(TCO)는 약 1,977만 원 수준이며, 투비전NX 기준으로는 룸당 약 4,300만 원 내외가 소요됩니다. (인테리어 및 냉난방 공사는 별도)</div>
       </div>
     </article>
 
     <!-- Legal Disclaimer -->
     <div class="disclaimer-box">
       <strong>[법적 고지 및 데이터 산출 기준 안내]</strong><br />
-      • 본 사이트에 게시된 시세 그래프 및 총도입비(TCO) 산출 금액은 온·오프라인 공개 거래 사례와 업계 통상 견적을 정규화(이상치 ±25% 제외)하여 산출한 <strong>참고용 통계 지표</strong>이며, 실제 거래 시점의 장비 연식·부품 잔존 수명·현장 시공 여건에 따라 달라질 수 있습니다.<br />
+      • 본 사이트에 게시된 매입·구매 시세 그래프 및 총도입비(TCO) 산출 금액은 온·오프라인 공개 거래 사례와 업계 통상 견적을 정규화(이상치 ±25% 제외)하여 산출한 <strong>참고용 통계 지표</strong>이며, 실제 거래 시점의 장비 연식·부품 잔존 수명·현장 시공 여건에 따라 달라질 수 있습니다.<br />
       • 특히 최신형(투비전NX, 투비전NX 플러스)의 경우 개별 기기 매매보다 <strong>매장 단위 포괄 양도양수 또는 리스·할부 승계</strong> 형태로 거래되는 비중이 높으며, 본사 명의이전 등록비 및 지역 영업권(골프존파크 등) 제한 규정은 각 본사의 정책 변경에 따라 수시로 변동되므로 계약 전 반드시 해당 본사 고객센터를 통해 최종 확인하시기 바랍니다.<br />
-      • 당사는 시세 정보 제공 및 파트너 연결 플랫폼으로서 개별 중고 매매·시공 계약의 당사자가 아니며, 거래에 따른 법적 책임은 계약 당사자에게 있습니다.
+      • 당사는 소비자 중심 시세 정보 제공 및 파트너 연결 플랫폼으로서 개별 중고 매매·시공 계약의 당사자가 아니며, 거래에 따른 법적 책임은 계약 당사자에게 있습니다.
     </div>
   </div>
 
@@ -456,7 +493,7 @@
       }
       const note = document.getElementById('bandNote');
       if (key === 'all') {
-        note.innerHTML = '💡 현재 <strong>전체 모델 중위값(Median)</strong> 비교 모드입니다. 특정 모델을 클릭하면 <strong>상·하한 시세 밴드(음영 구간)</strong>를 확인할 수 있습니다.';
+        note.innerHTML = '💡 현재 <strong>전체 모델 구매 중위값(Median)</strong> 비교 모드입니다. 특정 모델을 클릭하면 <strong>상·하한 시세 밴드(음영 구간)</strong>를 확인할 수 있습니다.';
         priceChart.data.datasets = Object.keys(modelDB).map(k => ({
           label: modelDB[k].name,
           data: modelDB[k].med,
@@ -471,7 +508,7 @@
         const m = modelDB[key];
         const latestLow = m.low[m.low.length - 1];
         const latestHigh = m.high[m.high.length - 1];
-        note.innerHTML = `📊 <strong>${m.name}</strong> 2026년 적정 시세 밴드: <strong>${latestLow.toLocaleString()}만 ~ ${latestHigh.toLocaleString()}만 원</strong> (음영 구간 내 거래 권장)`;
+        note.innerHTML = `📊 <strong>${m.name}</strong> 2026년 창업자 구매 적정 밴드: <strong>${latestLow.toLocaleString()}만 ~ ${latestHigh.toLocaleString()}만 원</strong> (음영 구간 내 거래 권장)`;
         priceChart.data.datasets = [
           {
             label: m.name + ' 상한(상위 25%)',
@@ -531,6 +568,16 @@
       document.getElementById('resTotal').textContent = grandTotal.toLocaleString() + ' 만원';
     }
 
+    function copyContractClauses() {
+      const items = document.querySelectorAll('#clauseList .clause-item');
+      const text = Array.from(items).map(el => el.innerText).join('\n\n');
+      navigator.clipboard.writeText(text).then(() => {
+        alert('계약서 필수 특약 5가지가 클립보드에 복사되었습니다. 계약서 특약란에 붙여넣어 사용하세요!');
+      }).catch(() => {
+        alert('복사에 실패했습니다. 화면의 특약 문구를 드래그하여 복사해 주세요.');
+      });
+    }
+
     function openModal(title) {
       document.getElementById('modalTitle').textContent = title;
       document.getElementById('leadModal').style.display = 'flex';
@@ -539,8 +586,7 @@
       document.getElementById('leadModal').style.display = 'none';
     }
 
-    // 👇 아래 따옴표 안에 Google Apps Script 배포 후 발급받은 '웹 앱 URL'을 붙여 넣으세요
-    const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwk9B9UT99zcDis3BF-3hJZil7LWXb8F1KQuRsFdLz5a2o45i28BggvR0OWPMDdezG3cg/exec";
+    const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwCcxfuRkO_wnueX9Ai16PVI8rBMJeEpMlqoIHDLfxqNnbL79rPBgszC85_D_KjVtamCw/exec";
 
     async function submitLead() {
       const type = document.getElementById('leadType').value;
@@ -572,10 +618,6 @@
       btn.textContent = '접수 중...';
 
       try {
-        if (!WEBHOOK_URL || WEBHOOK_URL.includes("여기에_구글")) {
-          alert('웹훅 URL이 아직 설정되지 않았습니다. 관리자에게 문의하세요.');
-          return;
-        }
         await fetch(WEBHOOK_URL, {
           method: 'POST',
           mode: 'no-cors',
